@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-27T05:03:52.072165Z",
+  "_captured_run_id": "r_f41df274569544d08bc63aee297d534f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 30 observations read from the data set VE.BASE_VENDAS_V2.",
+    "PROCEDURE UNIVARIATE used",
+    "PROCEDURE FREQ used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
