@@ -1,0 +1,207 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows standing in for base_vendas.xlsx (the PROC IMPORT source) */
+5          libname ab ".";
+NOTE: Libref AB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_f41df274569544d08bc63aee297d534f
+6          libname ve ".";
+NOTE: Libref VE refers to the same physical library as AB.
+NOTE: Libref VE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_f41df274569544d08bc63aee297d534f
+7          data ab.base_vendas;
+8          length Categoria $12 Subcategoria $12 Nome_do_Produto $12 C__digo_Nota_Fiscal $8 Estado $2 Cidade $20 Customer_Name $12;
+9          infile datalines;
+10         input Categoria $ Subcategoria $ Nome_do_Produto $ C__digo_Nota_Fiscal $ Valor_da_venda Lucro Estado $ Cidade $ Customer_Name $ Desconto__;
+11         datalines;
+42         ;
+43         run;
+
+NOTE: The data set AB.BASE_VENDAS has 30 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45         /* base de dados provisoria com 2.000 Linhas*/
+46         data teste_;
+47         set ab.base_vendas (obs=2000 keep=Categoria Subcategoria Nome_do_Produto
+48         C__digo_Nota_Fiscal Valor_da_venda Lucro Estado Cidade Customer_Name Desconto__);
+49
+50         run;
+
+NOTE: There were 30 observations read from the data set AB.BASE_VENDAS.
+NOTE: The data set WORK.TESTE_ has 30 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+51
+52
+53         /* crie uma base de dados permanente com tabelas que fazem parte do projeto  */
+54         data ab.base_vendas_v2;
+55         set teste_;
+56
+57         if Valor_da_venda > 1000
+58         	then bateu_meta = "SIM";
+59         	else bateu_meta = "NAO";
+60         label bateu_meta = "Marca SIM para aqueles que venderam acima R$ 1.000 e NÂO caso contrário";
+61
+62         run;
+
+NOTE: There were 30 observations read from the data set WORK.TESTE_.
+NOTE: The data set AB.BASE_VENDAS_V2 has 30 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+63
+64         *Visualizar a base de dados com 100 Linhas;
+65         proc print
+66         data=ab.base_vendas_v2(obs=100);
+67         run;
+
+NOTE: There were 30 observations read from the data set AB.BASE_VENDAS_V2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         /* para obter informações sobre quantos vendedores conseguiram Alcançar a Meta de lucro por cat~egoria*/
+70         proc freq
+71         data=ab.base_vendas_v2;
+72         table bateu_meta
+73         /list nocum;
+74         run;
+NOTE: There were 30 observations read from the data set AB.BASE_VENDAS_V2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         *Visualização da Tabela Lucro;
+77         proc freq
+78         data=ab.base_vendas_v2;
+79         table Lucro
+80         /list nocum;
+81         run;
+NOTE: There were 30 observations read from the data set AB.BASE_VENDAS_V2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82
+83         *gera um gráfico com a Coluna de lucro;
+84         proc univariate
+85         data=ab.base_vendas_v2;
+86         var Lucro;
+87         histogram;
+88         run;
+NOTE: There were 30 observations read from the data set AB.BASE_VENDAS_V2.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+89
+90         *Gráfico de linha;
+91         proc sgplot
+92         data=ab.base_vendas_v2;
+93         vline Lucro;
+94         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.06 seconds
+      
+
+95
+96
+97         /* gráfico de linha Com a Média de venda por Produto */
+98         proc sgplot
+99         data=ab.base_vendas_v2;
+100        vline Valor_da_venda;
+101        yaxis grid minor minorcount=4 values=(0 to 70 by 5)  label="media de lucro por produto";
+102        xaxis values=(0 to 200 by 10)  label="Vendas por Produto";
+103        title "Média de Vendas por produto";
+104        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+105
+106
+107        *Gráfico com Barras;
+108        proc sgplot
+109        data=ab.base_vendas_v2;
+110        vbar Valor_da_venda / fillattrs=(color=green);
+111        xaxis values=(0 to 800 by 20);
+112
+113        yaxis grid minor minorcount=4 values=(0 to 25 by 1);
+114        run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.10 seconds
+      
+
+115
+116
+117
+118        /* histograma com Vendas */
+119        proc sgplot
+120        data=ab.base_vendas_v2;
+121        histogram Valor_da_venda;
+122        xaxis label="Vendas por Produto";
+123        yaxis grid minor minorcount=4 label="Quantidade de Vendas";
+124        title "Média de Vendas por produto";
+125        run;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+126
+127
+128        *Analise;
+129        proc univariate data=VE.BASE_VENDAS_V2;
+130        	ods select Histogram GoodnessOfFit ProbPlot;
+131        	var Lucro;
+132
+133        	histogram Lucro / normal(mu=est sigma=est);
+134        	inset median n / position=ne;
+135        	probplot Lucro / normal(mu=est sigma=est);
+136        run;
+NOTE: There were 30 observations read from the data set VE.BASE_VENDAS_V2.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+137
+138
+139        *Analise Univariada;
+140        proc univariate
+141        data=ve.base_vendas_v2;
+142
+143        var Valor_da_venda lucro ;
+144        histogram;
+145        run;
+NOTE: There were 30 observations read from the data set VE.BASE_VENDAS_V2.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+

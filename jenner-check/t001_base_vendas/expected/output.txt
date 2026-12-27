@@ -1,0 +1,291 @@
+                                                   The Jenner System               05:03 Sunday, December 27, 2026     1
+
+                                           C__
+                                          digo_                                       Valor_
+                               Nome_do_   Nota_                           Customer_    da_            Desconto_  bateu_
+Obs  Categoria   Subcategoria   Produto   Fiscal  Estado  Cidade            Name      venda    Lucro      _       meta
+
+  1  Moveis       Cadeiras     Produto_1  NF1000    RJ    Rio_de_Janeiro  Cliente_1   513.10   86.04     0.1      NAO
+  2  Tecnologia   Telefones    Produto_2  NF1001    RJ    Rio_de_Janeiro  Cliente_2  1747.02  243.92     0.2      SIM
+  3  Papelaria    Papel        Produto_3  NF1002    SP    Sao_Paulo       Cliente_3   199.26   -8.91     0.1      NAO
+  4  Moveis       Cadeiras     Produto_4  NF1003    SP    Sao_Paulo       Cliente_4   552.02   24.14     0.2      NAO
+  5  Tecnologia   Telefones    Produto_5  NF1004    MG    Belo_Horizonte  Cliente_5   935.88  266.34     0.1      NAO
+  6  Papelaria    Papel        Produto_6  NF1005    MG    Belo_Horizonte  Cliente_6   802.78  236.35     0.0      NAO
+  7  Moveis       Cadeiras     Produto_7  NF1006    RJ    Rio_de_Janeiro  Cliente_7  1235.45  367.20     0.2      SIM
+  8  Tecnologia   Telefones    Produto_1  NF1007    RJ    Rio_de_Janeiro  Cliente_8   789.68  -34.70     0.0      NAO
+  9  Papelaria    Papel        Produto_2  NF1008    SP    Sao_Paulo       Cliente_9   370.11  123.25     0.0      NAO
+ 10  Moveis       Cadeiras     Produto_3  NF1009    SP    Sao_Paulo       Cliente_1   628.31  -23.62     0.1      NAO
+ 11  Tecnologia   Telefones    Produto_4  NF1010    MG    Belo_Horizonte  Cliente_2   940.40  223.37     0.1      NAO
+ 12  Papelaria    Papel        Produto_5  NF1011    MG    Belo_Horizonte  Cliente_3  1379.72  439.36     0.1      SIM
+ 13  Moveis       Cadeiras     Produto_6  NF1012    RJ    Rio_de_Janeiro  Cliente_4  1405.19  254.01     0.0      SIM
+ 14  Tecnologia   Telefones    Produto_7  NF1013    RJ    Rio_de_Janeiro  Cliente_5  1679.54  -18.51     0.0      SIM
+ 15  Papelaria    Papel        Produto_1  NF1014    SP    Sao_Paulo       Cliente_6   980.69   52.17     0.2      NAO
+ 16  Moveis       Cadeiras     Produto_2  NF1015    SP    Sao_Paulo       Cliente_7   873.81  175.34     0.1      NAO
+ 17  Tecnologia   Telefones    Produto_3  NF1016    MG    Belo_Horizonte  Cliente_8   846.49  239.89     0.2      NAO
+ 18  Papelaria    Papel        Produto_4  NF1017    MG    Belo_Horizonte  Cliente_9   718.66  132.25     0.2      NAO
+ 19  Moveis       Cadeiras     Produto_5  NF1018    RJ    Rio_de_Janeiro  Cliente_1   502.94   42.60     0.0      NAO
+ 20  Tecnologia   Telefones    Produto_6  NF1019    RJ    Rio_de_Janeiro  Cliente_2  1638.65  567.62     0.2      SIM
+ 21  Papelaria    Papel        Produto_7  NF1020    SP    Sao_Paulo       Cliente_3  1345.93  308.82     0.1      SIM
+ 22  Moveis       Cadeiras     Produto_1  NF1021    SP    Sao_Paulo       Cliente_4  1835.63  572.49     0.2      SIM
+ 23  Tecnologia   Telefones    Produto_2  NF1022    MG    Belo_Horizonte  Cliente_5   269.42   57.17     0.2      NAO
+ 24  Papelaria    Papel        Produto_3  NF1023    MG    Belo_Horizonte  Cliente_6  1593.53  285.90     0.1      SIM
+ 25  Moveis       Cadeiras     Produto_4  NF1024    RJ    Rio_de_Janeiro  Cliente_7   306.47   43.76     0.2      NAO
+ 26  Tecnologia   Telefones    Produto_5  NF1025    RJ    Rio_de_Janeiro  Cliente_8  1881.45  -27.46     0.0      SIM
+ 27  Papelaria    Papel        Produto_6  NF1026    SP    Sao_Paulo       Cliente_9   827.04    8.52     0.1      NAO
+ 28  Moveis       Cadeiras     Produto_7  NF1027    SP    Sao_Paulo       Cliente_1   857.40   99.53     0.0      NAO
+ 29  Tecnologia   Telefones    Produto_1  NF1028    MG    Belo_Horizonte  Cliente_2   160.43   31.41     0.0      NAO
+ 30  Papelaria    Papel        Produto_2  NF1029    MG    Belo_Horizonte  Cliente_3   767.60  141.66     0.2      NAO
+
+                                                   The Jenner System               05:03 Sunday, December 27, 2026     2
+
+                                                   The FREQ Procedure
+
+                       Marca SIM para aqueles que venderam acima R$ 1.000 e NÂO caso contrário
+
+                                          bateu_meta    Frequency     Percent
+                                          -----------------------------------
+                                          NAO                 20       66.67
+                                          SIM                 10       33.33
+                                                   The Jenner System               05:03 Sunday, December 27, 2026     3
+
+                                                   The FREQ Procedure
+
+                                            Lucro     Frequency     Percent
+                                            -------------------------------
+                                             -34.7           1        3.33
+                                            -27.46           1        3.33
+                                            -23.62           1        3.33
+                                            -18.51           1        3.33
+                                             -8.91           1        3.33
+                                              8.52           1        3.33
+                                             24.14           1        3.33
+                                             31.41           1        3.33
+                                              42.6           1        3.33
+                                             43.76           1        3.33
+                                             52.17           1        3.33
+                                             57.17           1        3.33
+                                             86.04           1        3.33
+                                             99.53           1        3.33
+                                            123.25           1        3.33
+                                            132.25           1        3.33
+                                            141.66           1        3.33
+                                            175.34           1        3.33
+                                            223.37           1        3.33
+                                            236.35           1        3.33
+                                            239.89           1        3.33
+                                            243.92           1        3.33
+                                            254.01           1        3.33
+                                            266.34           1        3.33
+                                             285.9           1        3.33
+                                            308.82           1        3.33
+                                             367.2           1        3.33
+                                            439.36           1        3.33
+                                            567.62           1        3.33
+                                            572.49           1        3.33
+                                                   The Jenner System               05:03 Sunday, December 27, 2026     4
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Lucro
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean               163.663667    Sum Observations       4909.91
+                            Std Deviation      168.635903    Variance            28438.0677
+                            Skewness           0.95269961    Kurtosis            0.39440009
+                            Uncorrected SS     1628277.84    Corrected SS        824703.963
+                            Coeff Variation    103.038082    Std Error Mean      30.7885626
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     163.6637     Std Deviation          168.63590
+                                 Median   127.7500     Variance                   28438
+                                 Mode        .         Range                  607.19000
+                                                       Interquartile Range    222.60000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  5.315729    Pr > |t|    <.0001
+                                    Sign           M        10    Pr >= |M|   0.0003
+                                    Signed Rank    S     209.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max       572.490
+                                                 99%            572.490
+                                                 95%            567.620
+                                                 90%            403.280
+                                                 75% Q3         254.010
+                                                 50% Median     127.750
+                                                 25% Q1          31.410
+                                                 10%            -21.065
+                                                 5%             -27.460
+                                                 1%             -34.700
+                                                 0% Min         -34.700
+
+
+                                                  Extreme Observations
+ 
+                                        -----Lowest----        -----Highest----
+ 
+                                         Value      Obs          Value      Obs
+
+                                        -34.70        8         308.82       21
+                                        -27.46       26         367.20        7
+                                        -23.62       10         439.36       12
+                                        -18.51       14         567.62       20
+                                         -8.91        3         572.49       22
+
+                                              Média de Vendas por produto          05:03 Sunday, December 27, 2026     5
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Lucro
+
+
+
+      Fitted Normal Distribution for Lucro
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.13614336   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.11647382   Pr > W-Sq      0.067
+Anderson-Darling    A-Sq    0.82651051   Pr > A-Sq      0.030
+
+                                              Média de Vendas por produto          05:03 Sunday, December 27, 2026     6
+
+                                                The UNIVARIATE Procedure
+                                               Variable:  Valor_da_venda
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean                   952.82    Sum Observations       28584.6
+                            Std Deviation      510.796909    Variance            260913.482
+                            Skewness           0.33107951    Kurtosis            -0.9266451
+                            Uncorrected SS     34802469.5    Corrected SS        7566490.97
+                            Coeff Variation    53.6089617    Std Error Mean      93.2583297
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     952.8200     Std Deviation          510.79691
+                                 Median   851.9450     Variance                  260913
+                                 Mode        .         Range                       1721
+                                                       Interquartile Range    827.70000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t    10.217    Pr > |t|    <.0001
+                                    Sign           M        15    Pr >= |M|   <.0001
+                                    Signed Rank    S     232.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       1881.450
+                                                99%            1881.450
+                                                95%            1835.630
+                                                90%            1713.280
+                                                75% Q3         1379.720
+                                                50% Median      851.945
+                                                25% Q1          552.020
+                                                10%             287.945
+                                                5%              199.260
+                                                1%              160.430
+                                                0% Min          160.430
+
+
+                                                  Extreme Observations
+ 
+                                       -----Lowest-----        -----Highest-----
+ 
+                                         Value      Obs           Value      Obs
+
+                                        160.43       29         1638.65       20
+                                        199.26        3         1679.54       14
+                                        269.42       23         1747.02        2
+                                        306.47       25         1835.63       22
+                                        370.11        9         1881.45       26
+
+
+                                              Média de Vendas por produto          05:03 Sunday, December 27, 2026     7
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Lucro
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean               163.663667    Sum Observations       4909.91
+                            Std Deviation      168.635903    Variance            28438.0677
+                            Skewness           0.95269961    Kurtosis            0.39440009
+                            Uncorrected SS     1628277.84    Corrected SS        824703.963
+                            Coeff Variation    103.038082    Std Error Mean      30.7885626
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     163.6637     Std Deviation          168.63590
+                                 Median   127.7500     Variance                   28438
+                                 Mode        .         Range                  607.19000
+                                                       Interquartile Range    222.60000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  5.315729    Pr > |t|    <.0001
+                                    Sign           M        10    Pr >= |M|   0.0003
+                                    Signed Rank    S     209.5    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max       572.490
+                                                 99%            572.490
+                                                 95%            567.620
+                                                 90%            403.280
+                                                 75% Q3         254.010
+                                                 50% Median     127.750
+                                                 25% Q1          31.410
+                                                 10%            -21.065
+                                                 5%             -27.460
+                                                 1%             -34.700
+                                                 0% Min         -34.700
+
+
+                                                  Extreme Observations
+ 
+                                        -----Lowest----        -----Highest----
+ 
+                                         Value      Obs          Value      Obs
+
+                                        -34.70        8         308.82       21
+                                        -27.46       26         367.20        7
+                                        -23.62       10         439.36       12
+                                        -18.51       14         567.62       20
+                                         -8.91        3         572.49       22
+
